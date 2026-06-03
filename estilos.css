@@ -1,0 +1,512 @@
+/* Tipografía externa importada desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Variables principales del sistema visual */
+:root {
+    --color-primary: #4C332A;
+    --color-secondary: #494932;
+    --color-tertiary: #738B8E;
+    --color-beige: #F3F1E3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos generales del sitio */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Noto Sans", sans-serif;
+    background-color: var(--color-beige);
+}
+
+/* Jerarquías tipográficas principales */
+h1 {
+    font-size: 3rem;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 2.5rem;
+    line-height: 120%;
+}
+
+h3 {
+    font-size: 2rem;
+}
+
+/* FORMULARIO */
+.field {
+    background-color: #D7D4B5;
+    padding: 0.5rem;
+    border-radius: 7px;
+    border: 2px solid var(--color-primary);
+    width: 100%;
+}
+
+input::placeholder {
+    color: var(--color-secondary);
+}
+
+option:disabled {
+    color: black;
+}
+
+select:invalid {
+    color: var(--color-secondary);
+}
+
+button {
+    border: none;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-primary);
+    padding: 20px 40px;
+}
+
+.header__links {
+    display: flex;
+    gap: 1rem;
+    display: none;
+}
+
+.menu-mobile {
+    display: block;
+}
+
+/* BOTONES generales del sitio */
+.button {
+    background-color: var(--color-beige);
+    border-radius: 100px;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: 0.3s ease;
+}
+
+.button:hover {
+    background-color: var(--color-tertiary);
+    color: var(--color-beige);
+    transform: scale(1.05);
+}
+
+.button-secondary {
+    background-color: var(--color-tertiary);
+    color: var(--color-beige);
+    display: inline-block;
+    width: fit-content;
+}
+
+.button-secondary:hover {
+    background-color: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+/* HERO BANNER */
+.hero-banner {
+    color: var(--color-beige);
+    position: relative;
+}
+
+.hero-banner__background {
+    /* Se agrega una capa oscura con transparencia para resaltar el contenido del hero */
+    background: linear-gradient(rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.5)), url(./img/hero-banner.jpg);
+    background-size: cover;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-banner__content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0rem 2.5rem;
+}
+
+.hero-banner__content h1 {
+    text-align: center;
+}
+
+.hero-banner__content p {
+    max-width: 45%;
+    display: none;
+}
+
+.hero-banner__formulario-wrapper h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.hero-banner__formulario-wrapper {
+    background-color: var(--color-secondary);
+    border-radius: 50px;
+    padding: 1.5rem;
+    text-align: center;
+    margin: 1.5rem;
+}
+
+.hero-banner__formulario-wrapper p {
+    margin-bottom: 1rem;
+    font-weight: 300;
+}
+
+.hero-banner__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.hero-banner__formulario button {
+    width: 100%;
+}
+
+/* GRILLA CON IMÁGENES */
+.grilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "img1"
+        "img2"
+        "card-vertical"
+        "img3"
+        "img4";
+
+}
+
+.grilla img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+    /* Efecto visual agregado a imágenes de la grilla */
+    transition: 0.4s ease;
+    filter: brightness(0.8);
+}
+
+.grilla img:hover {
+    transform: scale(1.08);
+    filter: brightness(1.15);
+}
+
+
+.grilla__card-horizontal {
+    background-color: var(--color-primary);
+    color: var(--color-beige);
+    padding: 2.5rem;
+    grid-area: card-horizontal;
+    display: none;
+}
+
+.grilla__card-horizontal p {
+    max-width: 75%;
+    font-weight: lighter;
+}
+
+.grilla__card-vertical {
+    background-color: var(--color-secondary);
+    color: var(--color-beige);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    padding: 1.5rem;
+    gap: 1rem;
+    grid-area: card-vertical;
+    aspect-ratio: 1/1;
+}
+
+.grilla__card-vertical .button {
+    width: fit-content;
+}
+
+.grilla__img1 {
+    grid-area: img1;
+}
+
+.grilla__img2 {
+    grid-area: img2;
+}
+
+.grilla__img3 {
+    grid-area: img3;
+}
+
+.grilla__img4 {
+    grid-area: img4;
+}
+
+/* SECCIÓN ACCIONES/CARDS */
+.acciones {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0rem 2.5rem;
+}
+
+.acciones__articulos {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+}
+
+/* En mobile, las últimas cards no muestran imagen para respetar el wireframe */
+.card-4 .acciones__imagen,
+.card-5 .acciones__imagen {
+    display: none;
+}
+
+.acciones h2 {
+    color: var(--color-primary);
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.acciones__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: #FFFFFF;
+    padding: 1.5rem;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.acciones__imagen {
+    position: relative;
+    width: 100%;
+}
+
+.acciones__imagen img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.acciones__imagen span {
+    position: absolute;
+    top: 20px;
+    right: 0px;
+    font-weight: bold;
+    background-color: var(--color-beige);
+    padding: 0.5rem;
+    color: var(--color-secondary);
+    display: none;
+}
+
+.acciones__contenido {
+    display: flex;
+    flex-direction: column;
+    /* se aplica esta propiedad para que ocupe todo el espacio disponible de su padre flex */
+    flex: 1;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    text-align: center;
+}
+
+.acciones__contenido h3 {
+    color: var(--color-primary);
+    line-height: 120%;
+    margin-bottom: 1rem;
+}
+
+.acciones__contenido p {
+    color: var(--color-primary);
+    font-weight: 300;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-beige);
+    padding: 1rem 1rem;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+footer h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.redes-sociales {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.redes-sociales a {
+    display: flex;
+}
+
+.redes-sociales img {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+
+
+/* media queries TABLET */
+
+@media (min-width: 768px) {
+    .menu-mobile {
+        display: none;
+    }
+
+    .header__links {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .hero-banner__content h1 {
+        text-align: left;
+    }
+
+    .hero-banner__formulario {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .grilla {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        grid-template-areas:
+            "img1 card-vertical"
+            "img2 card-vertical"
+            "card-horizontal card-horizontal"
+            "img3 img4";
+    }
+
+    .grilla__card-horizontal {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 0.5rem;
+    }
+
+    .grilla__card-vertical {
+        aspect-ratio: auto;
+    }
+
+    .acciones h2 {
+        text-align: left;
+    }
+
+    .acciones__contenido {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .acciones__articulos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-3 {
+        grid-row: span 2;
+    }
+
+    footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem 3rem;
+    }
+
+    footer h3 {
+        margin-bottom: 0;
+    }
+}
+
+
+/* media queries DESKTOP */
+
+@media (min-width: 1024px) {
+
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero-banner__content p {
+        display: block;
+    }
+
+    .hero-banner__formulario-wrapper {
+        position: absolute;
+        bottom: -90px;
+        right: 100px;
+        max-width: 350px;
+    }
+
+    .hero-banner__formulario {
+        flex-direction: column;
+    }
+
+    .grilla {
+        margin-top: 8rem;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        grid-template-areas:
+            "img1 card-vertical card-horizontal card-horizontal"
+            "img2 card-vertical img3 img4"
+        ;
+    }
+
+    .card-4 .acciones__imagen,
+    .card-5 .acciones__imagen {
+        display: inline-block;
+    }
+
+    .acciones__articulos {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .card-1,
+    .card-2,
+    .card-3 {
+        grid-column: span 2;
+    }
+
+    .card-3 {
+        grid-row: auto;
+    }
+
+    .card-4 {
+        grid-column: 2 / span 2;
+    }
+
+    .card-5 {
+        grid-column: 4 / span 2;
+    }
+
+    .acciones__imagen span {
+        display: block;
+    }
+
+    footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem 4rem;
+    }
+
+    footer h3 {
+        margin-bottom: 0;
+    }
+
+}
